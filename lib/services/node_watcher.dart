@@ -320,7 +320,10 @@ class NodeWatcher extends TaskHandler {
     _checkingBalances = true;
     _lastBalanceCheck = DateTime.now();
     try {
-      final wallets = await _api!.settlingWallets().last;
+      final first = await _api!.fetchWallets();
+      final wallets = await _api!
+          .settlingWallets(first)
+          .fold(first, (_, latest) => latest);
       final prime = _balances.isEmpty;
       final next = Map<int, double>.from(_balances);
       final alerts = <BalanceAlert>[];

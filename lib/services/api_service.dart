@@ -335,12 +335,11 @@ class ApiService {
 
   /// The first walletbalances answer predates a change: the node only starts
   /// its daemon read then, flagging the coin `updating`.
-  Stream<List<Wallet>> settlingWallets() async* {
-    for (var i = 0;; i++) {
-      final wallets = await fetchWallets();
-      yield wallets;
-      if (i == 3 || wallets.every((w) => w.settled)) return;
+  Stream<List<Wallet>> settlingWallets(List<Wallet> wallets) async* {
+    for (var i = 0; i < 3 && !wallets.every((w) => w.settled); i++) {
       await Future.delayed(const Duration(seconds: 5));
+      wallets = await fetchWallets();
+      yield wallets;
     }
   }
 

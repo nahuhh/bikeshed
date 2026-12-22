@@ -934,34 +934,23 @@ class AppState extends ChangeNotifier {
   Future<void> _loadWallets(bool silent) {
     unawaited(loadFiatRates());
     return _load(NodeFeed.wallets, silent, (api) async {
-      wallets = await _followWallets(api);
+      _walletSettle?.cancel();
+      wallets = await api.fetchWallets();
+      _followWallets(api);
       unawaited(loadFiatRates());
     });
   }
 
-  /// Returns the first answer; later ones land as the node's reads settle.
-  Future<List<Wallet>> _followWallets(ApiService api) {
-    _walletSettle?.cancel();
-    final first = Completer<List<Wallet>>();
-    _walletSettle = api.settlingWallets().listen(
+  void _followWallets(ApiService api) {
+    if (!_foreground) return;
+    _walletSettle = api.settlingWallets(wallets).listen(
       (next) {
-        if (!first.isCompleted) {
-          first.complete(next);
-        } else {
-          wallets = next;
-          notifyListeners();
-        }
+        wallets = next;
+        notifyListeners();
       },
-      onError: (Object e) {
-        if (!first.isCompleted) {
-          first.completeError(e);
-        } else {
-          _noteError(e);
-        }
-      },
+      onError: _noteError,
       cancelOnError: true,
     );
-    return first.future;
   }
 
   Future<String> placeBid(

@@ -27,7 +27,7 @@ dependencies:
   # Android freezes an ordinary backgrounded app's timers and sockets, and
   # neither package pulls in Play Services.
   flutter_foreground_task: ^11.0.1
-  flutter_local_notifications: ^23.0.4
+  flutter_local_notifications: ^23.2.0
   # image_picker goes through Android's own photo picker, so it needs no
   # gallery permission and, like the two above, no Play Services.
   image_picker: ^1.1.2

@@ -1,0 +1,16 @@
+BikeShed is a remote for your own <a href="https://github.com/basicswap/basicswap">BasicSwap</a> node. It doesn't hold keys, run swaps or make external connections: it talks to the node's JSON API, and lets you control it from your pocket. You need a running BasicSwap node that the phone can reach.
+
+<b>Features</b>
+
+* Buy: enter what you want, and Smart Buy (beta) plans bids across the offer book to fill it.
+* Swaps: follow your bids and swaps, with filters and a full event timeline.
+* My Offers: view, edit and revoke the offers you've made.
+* AMM: create and manage the node's automated offer templates.
+* Wallets: balances, receive addresses with QR codes, and withdrawals.
+* Notifications: an optional background watcher for new bids, swap progress and wallet activity.
+* Fiat values from the node's price oracles.
+* App lock with a PIN or picture.
+
+<b>Connecting</b>
+
+Scan the QR code on your node's Tor page to connect over the built-in Tor, or enter the node's address on your own network. A SOCKS5 proxy, such as Orbot or i2pd, works too.

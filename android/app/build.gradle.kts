@@ -61,6 +61,12 @@ android {
 
     sourceSets.getByName("main").jniLibs.srcDir(torJniLibs)
 
+    // F-Droid rejects the encrypted dependency list AGP signs into the APK.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     // tor runs as its own process, so libtor.so must be unpacked on install.
     packaging { jniLibs { useLegacyPackaging = true } }
 }

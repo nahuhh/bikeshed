@@ -4,7 +4,7 @@ An Android remote for your [BasicSwap](https://github.com/basicswap/basicswap)
 node. BikeShed doesn't hold keys, run swaps, or make external connections: it
 talks to the node's JSON API, and lets you control it from your pocket.
 
-<img src="screenshots/smart-buy.png" alt="Smart Buy screen" width="360">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Smart Buy screen" width="360">
 
 ## Features
 

@@ -5,10 +5,9 @@ version: 1.0.2+3
 
 environment:
   sdk: '^3.12.0'
-  # Raised from 3.33 (which introduced the DropdownButtonFormField.initialValue
-  # used by the coin and filter dropdowns) by flutter_foreground_task 11, which
-  # is the floor for both: 3.44 is the first release shipping Dart 3.12.
-  flutter: '>=3.44.0'
+  # Exact, because F-Droid builds with the version named here, and its APK must
+  # come out identical to the release.
+  flutter: 3.47.2
 
 dependencies:
   flutter:

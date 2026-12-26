@@ -29,6 +29,9 @@ subprojects {
         extensions.configure<com.android.build.api.dsl.LibraryExtension> {
             ndkVersion = app.ndkVersion
             defaultConfig.ndk.abiFilters += app.defaultConfig.ndk.abiFilters
+            // The build ID varies with the SDK's location, so F-Droid's APK would differ.
+            defaultConfig.externalNativeBuild.cmake.arguments +=
+                "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--build-id=none"
         }
     }
 }

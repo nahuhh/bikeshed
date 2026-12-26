@@ -1,7 +1,8 @@
 # Building
 
-Needs the [Flutter SDK](https://flutter.dev/docs/get-started/install) 3.47 or
-newer with the Android toolchain (`flutter doctor` should be clean).
+Needs the [Flutter SDK](https://flutter.dev/docs/get-started/install), in the
+version `pubspec.yaml` names, with the Android toolchain (`flutter doctor`
+should be clean).
 
 The build also compiles Tor from the submodules under `android/tor/` (Tor,
 OpenSSL, libevent), which needs autotools, Perl and pkg-config:

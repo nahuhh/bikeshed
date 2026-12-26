@@ -286,15 +286,8 @@ class ApiService {
 
   static List<Bid> bidsFrom(dynamic data) => _listOf(data, Bid.fromJson);
 
-  static List<Wallet> walletsFrom(dynamic data) {
-    final wallets = _listOf(data, Wallet.fromJson);
-    // Remove once deduped upstream.
-    final electrumLtc = wallets.any((w) =>
-        w.ticker == 'LTC' && !w.isMweb && w.connectionType == 'electrum');
-    return wallets
-      ..removeWhere((w) => electrumLtc && w.isMweb)
-      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-  }
+  static List<Wallet> walletsFrom(dynamic data) => _listOf(data, Wallet.fromJson)
+    ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
   Future<List<Offer>> fetchOffers() async =>
       offersFrom(await _get('/json/offers'));
